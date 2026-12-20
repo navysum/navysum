@@ -1,14 +1,14 @@
 # Hi, I'm Craig 👋
 
-### Cybersecurity · Software Engineering · AI Systems · Automation
+### Cybersecurity · Software Engineering · AI Systems · Electronics
 
-Computer Science student at **City, University of London** building practical software across cybersecurity, AI infrastructure, full-stack applications, automation, and data.
+Third-year **Computer Science with Cyber Security** student at **City, University of London**. I build apps whose access control holds up against someone trying to break it, then test them the way an attacker would. I also run my own systems, build with AI, and solder my own boards.
 
 I'm particularly interested in roles involving:
 
 **Cybersecurity Engineering · Software Engineering · AI/Automation · Infrastructure**
 
-Currently involved with the **National Cyber Resilience Centre Group** through the **Cyber PATH** programme.
+I'm on the **National Cyber Resilience Centre Group's Cyber PATH** programme, doing OSINT and threat intelligence research.
 
 📂 **[See what I'm building →](https://navysum-site.ataidecraig.workers.dev)** — project pages with live demos on sample data, a map of my homelab, and write-ups on how each one was built.
 
@@ -16,18 +16,82 @@ Currently involved with the **National Cyber Resilience Centre Group** through t
 
 ---
 
-## 👨‍💻 About Me
+## 👨‍💻 What I'm doing right now
 
-- 🛡 Interested in defensive security, secure systems and infrastructure
-- 🤖 Building self-hosted AI agents and automation workflows
-- 📱 Developing cross-platform applications with React Native and TypeScript
-- 🐧 Running and managing Linux infrastructure and Docker services
-- 📊 Building Python tooling for data analysis and quantitative research
-- 🔐 Interested in authentication, authorisation and secure application design
+- 🐝 Building **Hive**, a native iPhone, iPad and Mac app to talk to my AI agents and see my whole day
+- 🤖 Running **Hermes**, the agent setup behind it, on a Mac mini at home
+- 🔌 Building **Atlas**, an ESP32 desk companion: C++ firmware, a host test suite, and boards I solder and check myself
+- 📱 Shipping apps with React Native, Swift and SwiftUI, including one on the App Store
+- 🛡 Testing access control and secure application design: Row Level Security, fuzzing and attacker-style test suites
+- 🔭 Cyber PATH: OSINT and threat intelligence research
 
 ---
 
 # ⭐ Featured Projects
+
+## Atlas 🔒
+
+**A desk companion on an ESP32: a small screen and a pixel character that show what my agents and my Mac are doing.**
+
+**C++ · ESP32 · Bluetooth · Host test suite**
+
+I write the firmware, solder the boards and check them with a multimeter before anything gets power. The firmware's real screen code is compiled and tested on a Mac, so every page and gesture is checked without touching the board.
+
+### Engineering highlights
+
+- 🔒 Private values never reach the screen while the privacy cover is on
+- 📲 Phone link accepts a pairing only inside a short window, with a rotating passkey, and drops unauthenticated connections within five seconds
+- 🧪 Page and gesture audits that fail on old code and pass on the fix
+- 💾 Full flash read-back before every flash, after finding out what someone with the board and a cable could read from it
+
+## Hive 🔒
+
+**One app to talk to my agents and see the whole day. It replaced three chat apps and my old phone app.**
+
+**Swift · SwiftUI · Python · SQLite**
+
+A native SwiftUI app for iPhone, iPad and Mac, backed by a small Python server on my Mac mini. It replaced the Telegram and Discord chats I used before, and my old phone app.
+
+### Engineering highlights
+
+- ✋ Approvals that show exactly what an agent is about to run, with allow once, for the session, always, or no
+- 🔀 Hand-offs between agents, each with a usage budget
+- 🔔 One alert endpoint that removes duplicates, ranks them and sends a push notification
+- 🧪 A fake agent that misbehaves on cue (asks for approval, fails, hands off, goes quiet) so every interface state can be tested
+- ✅ Around 85 server tests against a fake agent and a fake copy of the portal
+
+## Hermes 🔒
+
+**My self-hosted AI infrastructure: model routing, scheduled jobs and connected services, with monitoring to keep an eye on all of it.**
+
+**Python · Bash · macOS · launchd · Ollama**
+
+An always-on agent with a cloud model as the main one and a local Ollama model as the fallback. It moved from a Linux server to a Mac mini at home in October, and one gateway now serves eight isolated profiles.
+
+### Engineering highlights
+
+- 🔒 Isolated profiles, each with its own credentials, skills, scheduled jobs and memory
+- ♻️ Idempotent scheduled jobs: a re-run or an overlap never posts twice
+- 🩺 Layered self-healing, with a nightly AI review whose proposed actions are checked against a hard whitelist before anything runs
+- 🗂 Conversations filed into an Obsidian vault and indexed with hybrid keyword and embedding search
+
+## [Parables](https://apps.apple.com/gb/app/parables/id6816707525) · on the App Store
+
+**One saying a day, your own reflection, a quiet journaling practice.**
+
+[![App Store](https://img.shields.io/badge/App_Store-Parables-0D96F6?style=for-the-badge&logo=appstore&logoColor=white)](https://apps.apple.com/gb/app/parables/id6816707525)
+
+**React Native · Expo · TypeScript · Supabase · SwiftUI · WidgetKit**
+
+One saying a day from a library of 689 across seventeen traditions (Zen, Stoic, Taoist, Celtic, African and more). You write what it means to you before seeing the traditional meaning, and it's kept in a private journal. Runs on **iOS, Android, Web and Apple Watch**, in English, French and Spanish.
+
+### Engineering highlights
+
+- 📴 Offline-first: everything saves on the device immediately, with optional account sync
+- 🔑 Passwordless sign-in with emailed one-time codes (Supabase)
+- 🔐 PostgreSQL Row Level Security and a journal lock with Face ID, Touch ID or passcode
+- ⌚ Standalone Apple Watch app in SwiftUI, plus iPhone and Android widgets
+- 🧪 Fuzz tests (damaged data, 13 time zones, sync) and Playwright end-to-end stress tests
 
 ## [StreakMates](https://github.com/navysum/StreakMates)
 
@@ -38,52 +102,50 @@ Currently involved with the **National Cyber Resilience Centre Group** through t
 
 **React Native · Expo · TypeScript · Supabase · PostgreSQL**
 
-StreakMates supports private and shared habits, groups, realtime activity, leaderboards, offline check-ins and cross-platform deployment across **iOS, Android and Web**.
+Private and shared habits, groups, realtime activity, leaderboards, offline check-ins and cross-platform deployment across **iOS, Android and Web**.
 
 ### Engineering highlights
 
 - 🔐 PostgreSQL **Row Level Security** for database-level authorisation
 - 🧪 Security attack suite testing access from multiple user roles
 - 📴 Offline-first architecture with queued and replayed check-ins
-- ⚡ Supabase Realtime updates
 - 🔑 Google OAuth with PKCE
 - 📊 Fairness-aware leaderboard algorithms
-- 🎨 Tested light/dark design system and accessibility rules
-- 📱 Single React Native / Expo codebase for mobile and web
 - ✅ Automated unit, security and browser testing
 
 [View the code →](https://github.com/navysum/StreakMates)
 
-## Parables 🔒
+## [Notion Suite](https://github.com/navysum/notion-suite)
 
-**One saying a day, your own reflection, a quiet journaling practice.**
+**Notion-style databases for Obsidian, kept as plain markdown.** In Obsidian's community plugin directory.
 
-**React Native · Expo · TypeScript · Supabase · SwiftUI · WidgetKit**
+[![Repository](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/navysum/notion-suite)
 
-Parables offers one saying a day from a library of 689 across seventeen traditions (Zen, Stoic, Taoist, Celtic, African and more). You write what it means to you before seeing the traditional meaning, and it's kept in a private journal. Runs on **iOS, Android, Web and Apple Watch**, in English, French and Spanish.
+**TypeScript · Obsidian · esbuild · Fuzzing**
+
+Table, board, gallery, list, calendar and timeline views over a folder of notes, with relations, rollups, formulas and charts. Every row is still a plain markdown file.
 
 ### Engineering highlights
 
-- 📴 Offline-first: everything saves on the device immediately, with optional account sync
-- 🔑 Passwordless sign-in with emailed one-time codes (Supabase)
-- 🔒 Journal lock with Face ID, Touch ID or passcode
-- 📱 iPhone Home Screen and Lock Screen widgets (WidgetKit) plus Android widgets
-- ⌚ Standalone Apple Watch app in SwiftUI that syncs reflections back to the phone without losing words
-- 🌍 Fully localised in three languages, including all 689 sayings
-- 🧪 Fuzz tests (damaged data, 13 time zones, sync) and Playwright end-to-end stress tests
-- 🚀 CI builds for TestFlight, iOS and Android via EAS and GitHub Actions
+- 🧪 371 tests in CI, plus a fuzzing suite that throws hostile input at every parser, view and chart
+- 🚫 No `eval` and no network access without an opt-in, both enforced by build-failing tests
+- 🔁 Releases reproduce byte-for-byte from the committed source
 
 ---
 
-# 🚀 Current Projects
+# 🚀 Projects
 
 | Project | Description | Technologies |
 |---|---|---|
+| **Atlas** 🔒 | ESP32 desk companion that shows what my agents and Mac are doing | C++ · ESP32 · Bluetooth |
+| **Hive** 🔒 | Native iPhone, iPad and Mac app for my agents and my day | Swift · SwiftUI · Python · SQLite |
+| **Hermes** 🔒 | Self-hosted agent infrastructure with a local-model fallback, scheduled jobs and self-healing | Python · Bash · macOS · launchd · Ollama |
+| [**Parables**](https://apps.apple.com/gb/app/parables/id6816707525) | A daily saying to reflect on, with widgets and an Apple Watch app. On the App Store | React Native · Expo · TypeScript · Supabase · SwiftUI |
 | [**StreakMates**](https://github.com/navysum/StreakMates) | Social habit tracking and accountability platform | React Native · Expo · TypeScript · Supabase · PostgreSQL |
-| **Parables** 🔒 | A daily saying to reflect on and journal about, with widgets and an Apple Watch app | React Native · Expo · TypeScript · Supabase · SwiftUI |
-| **Life Operating System** 🔒 | Personal dashboard and iPhone app (with home-screen widgets) for tasks, calendar, habits, food, health, finance and system data, backed by an Obsidian vault | React · TypeScript · Capacitor · Python · SwiftUI widgets |
-| [**Hermes Agent Infrastructure**](https://github.com/navysum/hermes-agent-infrastructure) | Infrastructure for persistent AI agents, automation and research workflows | Python · Linux · Docker · APIs |
-| **Trading Research** 🔒 | Backtesting, strategy analysis and quantitative research tooling | Python · Pandas · NumPy |
+| [**Notion Suite**](https://github.com/navysum/notion-suite) | Notion-style databases for Obsidian, as plain markdown | TypeScript · Obsidian · esbuild |
+| **Life Operating System** 🔒 | Personal dashboard and iPhone app with widgets, backed by an Obsidian vault | React · TypeScript · Capacitor · Python · SwiftUI |
+| [**SoccerBet AI**](https://github.com/navysum/Sports-Betting-Analysis) | Football match models and Monte Carlo simulation (inactive: data subscription ended) | Python · FastAPI · XGBoost · React |
+| [**FGH-FPS**](https://github.com/navysum/FGH-FPS) | Multiplayer first-person shooter, A-Level Computer Science project | Unity · C# · Photon |
 
 > 🔒 Some projects remain private while they are actively being developed.
 
@@ -93,43 +155,38 @@ Parables offers one saying a day from a library of 689 across seventeen traditio
 
 ### Software Engineering
 
-- Cross-platform application development
+- Cross-platform and native application development (React Native, SwiftUI)
 - REST API integration
 - Authentication and authorisation
 - Offline-first application design
 - Database design
-- Testing and debugging
-- Git-based development workflows
+- Testing, fuzzing and debugging
+- Git-based development workflows and CI
 
 ### Cybersecurity
 
-- Defensive security
-- Network analysis
-- Linux security
-- Log analysis
-- Access-control design
-- PostgreSQL Row Level Security
-- Security testing
+- Defensive security and secure application design
+- Access-control design and PostgreSQL Row Level Security
+- Attacker-style security testing and fuzzing
+- OSINT and threat intelligence research
+- Network analysis, Linux security and log analysis
 - CTF and lab environments
 
 ### AI & Automation
 
-- AI agent infrastructure
-- Multi-agent workflows
-- LLM integrations
-- API-driven automation
-- Scheduled workflows
-- Self-hosted AI systems
+- AI agent infrastructure and approval flows
+- Multi-agent workflows and LLM integrations
+- Local models (Ollama)
+- Scheduled, idempotent workflows
 - Monitoring and research automation
 
-### Infrastructure
+### Infrastructure & Electronics
 
-- Linux VPS administration
+- Self-hosted services on a Mac mini (launchd) and Linux
 - Docker
-- Self-hosted services
-- API integrations
 - Deployment and monitoring
-- Hetzner cloud infrastructure
+- ESP32 firmware in C++ with host-side tests
+- Soldering and multimeter-checked builds
 
 ---
 
@@ -142,6 +199,7 @@ Parables offers one saying a day from a library of 689 across seventeen traditio
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Swift](https://img.shields.io/badge/Swift-F05138?style=for-the-badge&logo=swift&logoColor=white)
 
 ### Application Development
 
@@ -151,6 +209,8 @@ Parables offers one saying a day from a library of 689 across seventeen traditio
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-0D96F6?style=for-the-badge&logo=swift&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-BC52EE?style=for-the-badge&logo=astro&logoColor=white)
 
 ### Infrastructure & Security
 
@@ -159,7 +219,8 @@ Parables offers one saying a day from a library of 689 across seventeen traditio
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 ![Bash](https://img.shields.io/badge/Bash-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
-![Hetzner](https://img.shields.io/badge/Hetzner-D50C2D?style=for-the-badge&logo=hetzner&logoColor=white)
+![macOS](https://img.shields.io/badge/macOS-000000?style=for-the-badge&logo=apple&logoColor=white)
+![Cloudflare](https://img.shields.io/badge/Cloudflare-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white)
 
 ### Data & Databases
