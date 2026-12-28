@@ -8,8 +8,6 @@ I'm particularly interested in roles involving:
 
 **Cybersecurity Engineering · Software Engineering · AI/Automation · Infrastructure**
 
-I'm on the **National Cyber Resilience Centre Group's Cyber PATH** programme, doing OSINT and threat intelligence research.
-
 📂 **[See what I'm building →](https://navysum-site.ataidecraig.workers.dev)** — project pages with live demos on sample data, a map of my homelab, and write-ups on how each one was built.
 
 [![Portfolio](https://img.shields.io/badge/Portfolio-navysum-07182d?style=for-the-badge&logo=astro&logoColor=c5e0ff)](https://navysum-site.ataidecraig.workers.dev)
