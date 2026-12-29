@@ -17,9 +17,10 @@ I'm particularly interested in roles involving:
 ## 👨‍💻 What I'm doing right now
 
 - 🐝 Building **Hive**, a native iPhone, iPad and Mac app to talk to my AI agents and see my whole day
-- 🤖 Running **Hermes**, the agent setup behind it, on a Mac mini at home
+- 🤖 Running **Hermes**, the agent setup behind it, on a Mac mini at home. The public write-up and demo is **[Pantheon](https://github.com/navysum/pantheon)**
 - 🔌 Building **Atlas**, an ESP32 desk companion: C++ firmware, a host test suite, and boards I solder and check myself
 - 📱 Shipping apps with React Native, Swift and SwiftUI, including one on the App Store
+- 🧩 Maintaining **Notion Suite**, my Obsidian plugin: version 1.11 came out on 28 December
 - 🛡 Testing access control and secure application design: Row Level Security, fuzzing and attacker-style test suites
 - 🔭 Cyber PATH: OSINT and threat intelligence research
 
@@ -40,23 +41,26 @@ I write the firmware, solder the boards and check them with a multimeter before 
 - 🔒 Private values never reach the screen while the privacy cover is on
 - 📲 Phone link accepts a pairing only inside a short window, with a rotating passkey, and drops unauthenticated connections within five seconds
 - 🧪 Page and gesture audits that fail on old code and pass on the fix
+- 🖥 Nineteen host test suites that compile the real screen code, with the address and undefined-behaviour sanitisers on
 - 💾 Full flash read-back before every flash, after finding out what someone with the board and a cable could read from it
 
 ## Hive 🔒
 
-**One app to talk to my agents and see the whole day. It replaced three chat apps and my old phone app.**
+**One app to talk to my agents and see the whole day. It replaced three chat apps, my old phone app and the dashboard behind it.**
 
 **Swift · SwiftUI · Python · SQLite**
 
-A native SwiftUI app for iPhone, iPad and Mac, backed by a small Python server on my Mac mini. It replaced the Telegram and Discord chats I used before, and my old phone app.
+A native SwiftUI app for iPhone, iPad and Mac, backed by a small Python server on my Mac mini. It replaced the Telegram and Discord chats I used before, and my Life Operating System dashboard is now part of it.
 
 ### Engineering highlights
 
 - ✋ Approvals that show exactly what an agent is about to run, with allow once, for the session, always, or no
 - 🔀 Hand-offs between agents, each with a usage budget
 - 🔔 One alert endpoint that removes duplicates, ranks them and sends a push notification
+- 📴 Works with no signal: everyday changes wait on the phone, go out in order, and carry an id so a resend is recognised
+- ⌚ Reads a fitness strap over Bluetooth and estimates sleep stages on the phone
 - 🧪 A fake agent that misbehaves on cue (asks for approval, fails, hands off, goes quiet) so every interface state can be tested
-- ✅ Around 85 server tests against a fake agent and a fake copy of the portal
+- ✅ More than 2,300 server tests, with a fake agent and a fake copy of the portal to test against
 
 ## Hermes 🔒
 
@@ -64,14 +68,19 @@ A native SwiftUI app for iPhone, iPad and Mac, backed by a small Python server o
 
 **Python · Bash · macOS · launchd · Ollama**
 
-An always-on agent with a cloud model as the main one and a local Ollama model as the fallback. It moved from a Linux server to a Mac mini at home in October, and one gateway now serves eight isolated profiles.
+An always-on agent with a cloud model as the main one and a local Ollama model as the fallback. It moved from a Linux server to a Mac mini at home in October, and one gateway now serves every agent profile.
+
+The live setup is private. **[Pantheon](https://github.com/navysum/pantheon)** is the part I can show: the design, the decisions, what broke, and a demo you can run on made-up data.
+
+[![Repository](https://img.shields.io/badge/GitHub-Pantheon-181717?style=for-the-badge&logo=github)](https://github.com/navysum/pantheon)
 
 ### Engineering highlights
 
 - 🔒 Isolated profiles, each with its own credentials, skills, scheduled jobs and memory
+- 🧱 Agents that don't need the machine itself run in containers, where my secrets don't exist
 - ♻️ Idempotent scheduled jobs: a re-run or an overlap never posts twice
 - 🩺 Layered self-healing, with a nightly AI review whose proposed actions are checked against a hard whitelist before anything runs
-- 🗂 Conversations filed into an Obsidian vault and indexed with hybrid keyword and embedding search
+- 🗂 A shared memory with a quote and a source for every fact, [tested against prompt injection](https://navysum-site.ataidecraig.workers.dev/logs/testing-my-own-filter/)
 
 ## [Parables](https://apps.apple.com/gb/app/parables/id6816707525) · on the App Store
 
@@ -121,12 +130,13 @@ Private and shared habits, groups, realtime activity, leaderboards, offline chec
 
 **TypeScript · Obsidian · esbuild · Fuzzing**
 
-Table, board, gallery, list, calendar and timeline views over a folder of notes, with relations, rollups, formulas and charts. Every row is still a plain markdown file.
+Ten views over a folder of notes, from tables and boards to a calendar, a timeline and a map, with relations, rollups, formulas, charts and undo. Every row is still a plain markdown file.
 
 ### Engineering highlights
 
-- 🧪 371 tests in CI, plus a fuzzing suite that throws hostile input at every parser, view and chart
+- 🧪 831 tests in CI, run in three time zones, plus a fuzzing suite that throws hostile input at every parser, view and chart
 - 🚫 No `eval` and no network access without an opt-in, both enforced by build-failing tests
+- 🔬 One command checks the plugin inside a real Obsidian on a throwaway vault
 - 🔁 Releases reproduce byte-for-byte from the committed source
 
 ---
@@ -138,10 +148,11 @@ Table, board, gallery, list, calendar and timeline views over a folder of notes,
 | **Atlas** 🔒 | ESP32 desk companion that shows what my agents and Mac are doing | C++ · ESP32 · Bluetooth |
 | **Hive** 🔒 | Native iPhone, iPad and Mac app for my agents and my day | Swift · SwiftUI · Python · SQLite |
 | **Hermes** 🔒 | Self-hosted agent infrastructure with a local-model fallback, scheduled jobs and self-healing | Python · Bash · macOS · launchd · Ollama |
+| [**Pantheon**](https://github.com/navysum/pantheon) | How my agent setup works and what broke, with a demo on made-up data | Python |
 | [**Parables**](https://apps.apple.com/gb/app/parables/id6816707525) | A daily saying to reflect on, with widgets and an Apple Watch app. On the App Store | React Native · Expo · TypeScript · Supabase · SwiftUI |
 | [**StreakMates**](https://github.com/navysum/StreakMates) | Social habit tracking and accountability platform | React Native · Expo · TypeScript · Supabase · PostgreSQL |
 | [**Notion Suite**](https://github.com/navysum/notion-suite) | Notion-style databases for Obsidian, as plain markdown | TypeScript · Obsidian · esbuild |
-| **Life Operating System** 🔒 | Personal dashboard and iPhone app with widgets, backed by an Obsidian vault | React · TypeScript · Capacitor · Python · SwiftUI |
+| **Life Operating System** 🔒 | Personal dashboard and iPhone app, backed by an Obsidian vault. Now part of Hive | React · TypeScript · Capacitor · Python · SwiftUI |
 | [**SoccerBet AI**](https://github.com/navysum/Sports-Betting-Analysis) | Football match models and Monte Carlo simulation (inactive: data subscription ended) | Python · FastAPI · XGBoost · React |
 | [**FGH-FPS**](https://github.com/navysum/FGH-FPS) | Multiplayer first-person shooter, A-Level Computer Science project | Unity · C# · Photon |
 
@@ -166,6 +177,7 @@ Table, board, gallery, list, calendar and timeline views over a folder of notes,
 - Defensive security and secure application design
 - Access-control design and PostgreSQL Row Level Security
 - Attacker-style security testing and fuzzing
+- Prompt-injection defence and sandboxing for AI agents
 - OSINT and threat intelligence research
 - Network analysis, Linux security and log analysis
 - CTF and lab environments
